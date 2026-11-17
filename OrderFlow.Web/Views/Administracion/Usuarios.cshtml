@@ -1,0 +1,121 @@
+
+@model List<OrderFlow.Web.Models.UsuarioApiResponse>
+
+@{
+    ViewData["Title"] = "Usuarios";
+}
+
+<div class="container mt-4">
+
+    @if (TempData["Mensaje"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["Mensaje"]
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Cerrar">
+        </button>
+    </div>
+}
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold">Administración de usuarios</h2>
+            <p class="text-muted">
+                Consulta el personal registrado en OrderFlow.
+            </p>
+        </div>
+
+        <div class="d-flex gap-2">
+    <a asp-controller="Administracion"
+       asp-action="CrearMesero"
+       class="btn btn-primary">
+        Registrar mesero
+    </a>
+
+    <a asp-controller="Administracion"
+       asp-action="Index"
+       class="btn btn-outline-secondary">
+        Volver al panel
+    </a>
+</div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            @if (Model.Count == 0)
+            {
+                <div class="alert alert-info mb-0">
+                    No hay usuarios registrados.
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+
+                        <thead class="table-light">
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Correo</th>
+                                <th>Rol</th>
+                                <th>Estado</th>
+                                <th>Fecha de registro</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var usuario in Model)
+                            {
+                                <tr>
+                                    
+                                    <td>
+    @(
+        string.IsNullOrWhiteSpace(usuario.Apellido)
+            ? usuario.Nombre
+            : $"{usuario.Nombre} {usuario.Apellido}"
+    )
+</td>
+
+<td>
+    @(string.IsNullOrWhiteSpace(usuario.Correo)
+        ? "No registrado"
+        : usuario.Correo)
+</td>
+                                    
+
+                                    <td>@usuario.Rol</td>
+
+                                    <td>
+                                        @if (usuario.Activo)
+                                        {
+                                            <span class="badge bg-success">
+                                                Activo
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-danger">
+                                                Inactivo
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <td>
+                                        @usuario.FechaCreacion.ToString("dd/MM/yyyy")
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+
+                    </table>
+                </div>
+            }
+
+        </div>
+    </div>
+
+</div>

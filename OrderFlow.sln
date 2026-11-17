@@ -1,0 +1,28 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OrderFlow.API", "OrderFlow.API\OrderFlow.API.csproj", "{C7593B9A-BB8B-4BE8-840E-7ABC8F7D8374}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OrderFlow.Web", "OrderFlow.Web\OrderFlow.Web.csproj", "{8B4DEACC-7EBC-48C6-9969-EFC12166BBC2}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C7593B9A-BB8B-4BE8-840E-7ABC8F7D8374}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C7593B9A-BB8B-4BE8-840E-7ABC8F7D8374}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C7593B9A-BB8B-4BE8-840E-7ABC8F7D8374}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C7593B9A-BB8B-4BE8-840E-7ABC8F7D8374}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8B4DEACC-7EBC-48C6-9969-EFC12166BBC2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8B4DEACC-7EBC-48C6-9969-EFC12166BBC2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8B4DEACC-7EBC-48C6-9969-EFC12166BBC2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8B4DEACC-7EBC-48C6-9969-EFC12166BBC2}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

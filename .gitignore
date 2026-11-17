@@ -1,0 +1,20 @@
+
+# Archivos generados por .NET
+**/bin/
+**/obj/
+
+# Configuraciones locales
+**/appsettings.Development.json
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Archivos temporales
+*.log
+*.tmp
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
