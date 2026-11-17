@@ -7,5 +7,7 @@ namespace OrderFlow.API.Interfaces
         Task<List<UsuarioAdministracionDTO>> ObtenerUsuariosAsync();
 
         Task<bool> RegistrarMeseroAsync(CrearMeseroDTO modelo);
+
+        Task<bool> CambiarEstadoUsuarioAsync(int id);
     }
 }

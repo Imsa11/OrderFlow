@@ -13,6 +13,8 @@ namespace OrderFlow.API.Data
 
         public DbSet<Usuario> Usuarios { get; set; }
 
+        public DbSet<Mesa> Mesas { get; set; }
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
 {
     base.OnModelCreating(modelBuilder);
@@ -21,6 +23,9 @@ namespace OrderFlow.API.Data
         .HasIndex(u => u.Correo)
         .IsUnique();
 
+modelBuilder.Entity<Mesa>()
+    .HasIndex(m => m.Numero)
+    .IsUnique();
   
 }
     }

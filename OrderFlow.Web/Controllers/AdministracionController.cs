@@ -100,5 +100,37 @@ public async Task<IActionResult> CrearMesero(CrearMeseroViewModel modelo)
     return RedirectToAction("Usuarios");
 }
 
+[HttpPost]
+[ValidateAntiForgeryToken]
+public async Task<IActionResult> CambiarEstadoUsuario(int id)
+{
+    var token = User.FindFirst("AccessToken")?.Value;
+
+    if (string.IsNullOrWhiteSpace(token))
+    {
+        return Challenge();
+    }
+
+    var client = _httpClientFactory.CreateClient("OrderFlowAPI");
+
+    client.DefaultRequestHeaders.Authorization =
+        new AuthenticationHeaderValue("Bearer", token);
+
+    var respuesta = await client.PutAsync(
+        $"api/Usuarios/{id}/estado",
+        null
+    );
+
+    if (!respuesta.IsSuccessStatusCode)
+    {
+        TempData["Error"] = "No fue posible actualizar el estado del usuario.";
+        return RedirectToAction("Usuarios");
+    }
+
+    TempData["Mensaje"] = "Estado del usuario actualizado correctamente.";
+
+    return RedirectToAction("Usuarios");
+}
+
     }
 }

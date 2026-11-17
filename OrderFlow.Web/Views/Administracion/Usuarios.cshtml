@@ -7,10 +7,10 @@
 
 <div class="container mt-4">
 
-    @if (TempData["Mensaje"] != null)
+    @if (TempData["Error"] != null)
 {
-    <div class="alert alert-success alert-dismissible fade show" role="alert">
-        @TempData["Mensaje"]
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @TempData["Error"]
 
         <button type="button"
                 class="btn-close"
@@ -64,6 +64,7 @@
                                 <th>Rol</th>
                                 <th>Estado</th>
                                 <th>Fecha de registro</th>
+                                <th>Acciones</th>
                             </tr>
                         </thead>
 
@@ -107,6 +108,21 @@
                                     <td>
                                         @usuario.FechaCreacion.ToString("dd/MM/yyyy")
                                     </td>
+
+<td>
+    <form asp-controller="Administracion"
+          asp-action="CambiarEstadoUsuario"
+          asp-route-id="@usuario.Id"
+          method="post">
+
+        <button type="submit"
+                class="btn btn-sm @(usuario.Activo ? "btn-outline-danger" : "btn-outline-success")">
+            @(usuario.Activo ? "Desactivar" : "Activar")
+        </button>
+
+    </form>
+</td>
+
                                 </tr>
                             }
                         </tbody>

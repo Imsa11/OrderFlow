@@ -70,5 +70,22 @@ namespace OrderFlow.API.Services
 
             return true;
         }
-    }
+
+            public async Task<bool> CambiarEstadoUsuarioAsync(int id)
+            {
+            var usuario = await _context.Usuarios
+                .FirstOrDefaultAsync(u => u.Id == id);
+
+            if (usuario == null)
+            {
+            return false;
+            }
+
+            usuario.Activo = !usuario.Activo;
+
+            await _context.SaveChangesAsync();
+
+            return true;
+        }
+    }   
 }

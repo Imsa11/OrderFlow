@@ -81,5 +81,26 @@ public async Task<IActionResult> RegistrarMesero(
         mensaje = "Mesero registrado correctamente."
     });
 }
+
+[HttpPut("{id}/estado")]
+[Authorize(Roles = "Administrador")]
+public async Task<IActionResult> CambiarEstadoUsuario(int id)
+{
+    var actualizado = await _usuarioService.CambiarEstadoUsuarioAsync(id);
+
+    if (!actualizado)
+    {
+        return NotFound(new
+        {
+            mensaje = "Usuario no encontrado."
+        });
+    }
+
+    return Ok(new
+    {
+        mensaje = "Estado del usuario actualizado correctamente."
+    });
+}
+
     }
 }
