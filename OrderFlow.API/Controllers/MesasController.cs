@@ -47,5 +47,28 @@ namespace OrderFlow.API.Controllers
                 mensaje = "Mesa registrada correctamente."
             });
         }
+
+
+[HttpPut("{id}/estado")]
+[Authorize(Roles = "Administrador")]
+public async Task<IActionResult> CambiarEstadoMesa(int id)
+{
+    bool actualizado = await _mesaService.CambiarEstadoMesaAsync(id);
+
+    if (!actualizado)
+    {
+        return BadRequest(new
+        {
+            mensaje = "No fue posible cambiar el estado de la mesa. Verifica que exista y que esté disponible."
+        });
+    }
+
+    return Ok(new
+    {
+        mensaje = "Estado de la mesa actualizado correctamente."
+    });
+}
+
+
     }
 }

@@ -55,5 +55,30 @@ namespace OrderFlow.API.Services
 
             return true;
         }
+
+
+public async Task<bool> CambiarEstadoMesaAsync(int id)
+{
+    var mesa = await _context.Mesas
+        .FirstOrDefaultAsync(m => m.Id == id);
+
+    if (mesa == null)
+    {
+        return false;
+    }
+
+    // No permitir desactivar una mesa ocupada o reservada.
+    if (mesa.Activa && mesa.Estado != EstadoMesa.Disponible)
+    {
+        return false;
+    }
+
+    mesa.Activa = !mesa.Activa;
+
+    await _context.SaveChangesAsync();
+
+    return true;
+}
+
     }
 }

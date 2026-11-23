@@ -8,5 +8,7 @@ namespace OrderFlow.API.Interfaces
         Task<List<MesaAdministracionDTO>> ObtenerMesasAsync();
 
         Task<bool> RegistrarMesaAsync(CrearMesaDTO modelo);
+
+        Task<bool> CambiarEstadoMesaAsync(int id);
     }
 }

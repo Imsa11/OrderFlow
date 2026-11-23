@@ -22,6 +22,126 @@ namespace OrderFlow.Web.Controllers
             return View();
         }
 
+        public async Task<IActionResult> Mesas()
+{
+    var token = User.FindFirst("AccessToken")?.Value;
+
+    if (string.IsNullOrWhiteSpace(token))
+    {
+        return Challenge();
+    }
+
+    var client = _httpClientFactory.CreateClient("OrderFlowAPI");
+
+    client.DefaultRequestHeaders.Authorization =
+        new AuthenticationHeaderValue("Bearer", token);
+
+    var respuesta = await client.GetAsync("api/Mesas");
+
+    if (!respuesta.IsSuccessStatusCode)
+    {
+        return StatusCode((int)respuesta.StatusCode);
+    }
+
+    var mesas = await respuesta.Content
+        .ReadFromJsonAsync<List<MesaAdministracionViewModel>>();
+
+    return View(mesas ?? new List<MesaAdministracionViewModel>());
+}
+
+
+[HttpGet]
+public IActionResult CrearMesa()
+{
+    return View();
+}
+
+[HttpPost]
+[ValidateAntiForgeryToken]
+public async Task<IActionResult> CrearMesa(CrearMesaViewModel modelo)
+{
+    if (!ModelState.IsValid)
+    {
+        return View(modelo);
+    }
+
+    var token = User.FindFirst("AccessToken")?.Value;
+
+    if (string.IsNullOrWhiteSpace(token))
+    {
+        return Challenge();
+    }
+
+    var client = _httpClientFactory.CreateClient("OrderFlowAPI");
+
+    client.DefaultRequestHeaders.Authorization =
+        new AuthenticationHeaderValue("Bearer", token);
+
+    var respuesta = await client.PostAsJsonAsync("api/Mesas", new
+    {
+        numero = modelo.Numero
+    });
+
+    if (respuesta.StatusCode == System.Net.HttpStatusCode.Conflict)
+    {
+        ModelState.AddModelError(
+            "Numero",
+            "Ya existe una mesa con ese número."
+        );
+
+        return View(modelo);
+    }
+
+    if (!respuesta.IsSuccessStatusCode)
+    {
+        ModelState.AddModelError(
+            string.Empty,
+            "No fue posible registrar la mesa."
+        );
+
+        return View(modelo);
+    }
+
+    TempData["Mensaje"] = "Mesa registrada correctamente.";
+
+    return RedirectToAction("Mesas");
+}
+
+
+[HttpPost]
+[ValidateAntiForgeryToken]
+public async Task<IActionResult> CambiarEstadoMesa(int id)
+{
+    var token = User.FindFirst("AccessToken")?.Value;
+
+    if (string.IsNullOrWhiteSpace(token))
+    {
+        return Challenge();
+    }
+
+    var client = _httpClientFactory.CreateClient("OrderFlowAPI");
+
+    client.DefaultRequestHeaders.Authorization =
+        new AuthenticationHeaderValue("Bearer", token);
+
+    var respuesta = await client.PutAsync(
+        $"api/Mesas/{id}/estado",
+        null
+    );
+
+    if (!respuesta.IsSuccessStatusCode)
+    {
+        TempData["Error"] = "No fue posible cambiar el estado de la mesa.";
+        return RedirectToAction("Mesas");
+    }
+
+    TempData["Mensaje"] = "Estado de la mesa actualizado correctamente.";
+
+    return RedirectToAction("Mesas");
+}
+
+
+
         public async Task<IActionResult> Usuarios()
         {
             var token = User.FindFirst("AccessToken")?.Value;
