@@ -36,12 +36,48 @@
                     <p class="card-text text-muted">
                         Consulta y administra las mesas del restaurante.
                     </p>
-                    <a href="#" class="btn btn-primary disabled">
-                        Próximamente
-                    </a>
+                    <a asp-controller="Administracion"
+   asp-action="Mesas"
+   class="btn btn-primary">
+    Administrar mesas
+</a>
                 </div>
             </div>
         </div>
+
+
+
+<div class="col-md-6 col-lg-4">
+    <div class="card shadow-sm h-100">
+        <div class="card-body">
+            <h5 class="card-title">Categorías</h5>
+            <p class="card-text text-muted">
+                Administra las categorías principales y subcategorías de los productos.
+            </p>
+            <a asp-controller="Administracion"
+               asp-action="Categorias"
+               class="btn btn-primary">
+                Consultar categorías
+            </a>
+        </div>
+    </div>
+</div>
+<div class="col-md-6 col-lg-4">
+    <div class="card shadow-sm h-100">
+        <div class="card-body">
+            <h5 class="card-title">Productos</h5>
+            <p class="card-text text-muted">
+                Consulta y administra los productos, precios y categorías del restaurante.
+            </p>
+            <a asp-controller="Administracion"
+               asp-action="Productos"
+               class="btn btn-primary">
+                Consultar productos
+            </a>
+        </div>
+    </div>
+</div>
+
 
         <div class="col-md-6 col-lg-4">
             <div class="card shadow-sm h-100">

@@ -1,0 +1,141 @@
+@model List<OrderFlow.Web.Models.ProductoAdministracionViewModel>
+
+@{
+    ViewData["Title"] = "Administración de productos";
+}
+
+<div class="container mt-4">
+    <h2>Administración de productos</h2>
+    <div class="mb-4">
+    <a asp-action="CrearProducto" class="btn btn-primary">
+        Registrar producto
+    </a>
+</div>
+
+    <p class="text-muted">
+        Consulta y administra los productos del restaurante.
+    </p>
+    <form method="get" asp-action="Productos" class="row g-3 mb-4">
+
+    <div class="col-md-5">
+        <label class="form-label">Buscar producto</label>
+
+        <input type="text"
+               name="busqueda"
+               value="@ViewBag.Busqueda"
+               class="form-control"
+               placeholder="Escribe el nombre del producto..." />
+    </div>
+
+    <div class="col-md-5">
+        <label class="form-label">Filtrar por categoría</label>
+
+        <select name="categoriaId" class="form-select">
+            <option value="">Todas las categorías</option>
+
+            @foreach (var categoria in ViewBag.Categorias)
+            {
+                <option value="@categoria.Id"
+                        selected="@(ViewBag.CategoriaId == categoria.Id)">
+                    @(categoria.CategoriaPadreId > 0
+    ? $"{categoria.CategoriaPadreNombre} - {categoria.Nombre}"
+    : categoria.Nombre)
+                </option>
+            }
+        </select>
+    </div>
+
+    <div class="col-md-2 d-flex align-items-end">
+        <button type="submit" class="btn btn-primary w-100">
+            Buscar
+        </button>
+    </div>
+
+</form>
+<div class="card shadow-sm">
+    <div class="card-body">
+
+        @if (Model == null || !Model.Any())
+        {
+            <div class="alert alert-info mb-0">
+                No se encontraron productos registrados.
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Descripción</th>
+                            <th>Precio</th>
+                            <th>Categoría principal</th>
+                            <th>Subcategoría</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var producto in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <strong>@producto.Nombre</strong>
+                                </td>
+                                <td>
+                                    @(producto.Descripcion ?? "—")
+                                </td>
+                                <td>
+                                    @producto.Precio.ToString("C2")
+                                </td>
+                                <td>
+                                    @producto.CategoriaPadreNombre
+                                </td>
+                                <td>
+                                    @producto.CategoriaNombre
+                                </td>
+                                <td>
+                                    @if (producto.Activo)
+                                    {
+                                        <span class="badge bg-success">
+                                            Activo
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">
+                                            Inactivo
+                                        </span>
+                                    }
+                                </td>
+     <td>
+    <a asp-action="EditarProducto"
+       asp-route-id="@producto.Id"
+       class="btn btn-sm btn-warning mb-1">
+        Editar
+    </a>
+
+    <form asp-action="CambiarEstadoProducto"
+          method="post"
+          class="d-inline">
+
+        <input type="hidden" name="id" value="@producto.Id" />
+
+        <button type="submit"
+                class="btn btn-sm @(producto.Activo ? "btn-danger" : "btn-success")">
+            @(producto.Activo ? "Desactivar" : "Activar")
+        </button>
+
+    </form>
+</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+
+    </div>
+</div>
+</div>

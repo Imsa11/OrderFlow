@@ -1,0 +1,112 @@
+@model OrderFlow.Web.Models.CrearCategoriaViewModel
+
+@{
+    ViewData["Title"] = "Editar categoría";
+}
+
+<div class="container mt-4">
+    <h2>Editar categoría</h2>
+
+    <p class="text-muted">
+        Modifica la información de la categoría seleccionada.
+    </p>
+    @if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
+@if (TempData["Mensaje"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Mensaje"]
+    </div>
+}
+    <form method="post" asp-action="EditarCategoria">
+        <input type="hidden" asp-for="Id" />
+
+    <div class="mb-3">
+        <label asp-for="Nombre" class="form-label">
+            Nombre de la categoría
+        </label>
+
+        <input asp-for="Nombre" class="form-control" />
+
+        <span asp-validation-for="Nombre"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Tipo de categoría</label>
+
+        <select id="tipoCategoria" class="form-select">
+            @if (ViewBag.EsCategoriaPrincipal)
+            {
+                <option value="principal" selected>
+                    Categoría principal
+                </option>
+                <option value="subcategoria">
+                    Subcategoría
+                </option>
+            }
+            else
+            {
+                <option value="principal">
+                    Categoría principal
+                </option>
+                <option value="subcategoria" selected>
+                    Subcategoría
+                </option>
+            }
+        </select>
+    </div>
+
+    <div class="mb-3" id="contenedorCategoriaPadre"
+         style="display: @(ViewBag.EsCategoriaPrincipal ? "none" : "block");">
+
+        <label asp-for="CategoriaPadreId" class="form-label">
+            Categoría principal
+        </label>
+
+        <select asp-for="CategoriaPadreId" class="form-select">
+            <option value="">Selecciona una categoría principal</option>
+
+            @foreach (var categoria in ViewBag.CategoriasPrincipales)
+            {
+                <option value="@categoria.Id">
+                    @categoria.Nombre
+                </option>
+            }
+        </select>
+
+        <span asp-validation-for="CategoriaPadreId"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mt-4">
+        <button type="submit" class="btn btn-primary">
+            Guardar cambios
+        </button>
+
+        <a asp-action="Categorias" class="btn btn-secondary">
+            Cancelar
+        </a>
+    </div>
+
+</form>
+<script>
+    const tipoCategoria = document.getElementById("tipoCategoria");
+    const contenedorCategoriaPadre = document.getElementById("contenedorCategoriaPadre");
+    const categoriaPadre = document.getElementById("CategoriaPadreId");
+
+    tipoCategoria.addEventListener("change", function () {
+        if (this.value === "subcategoria") {
+            contenedorCategoriaPadre.style.display = "block";
+        } else {
+            contenedorCategoriaPadre.style.display = "none";
+            categoriaPadre.value = "";
+        }
+    });
+</script>
+</div>

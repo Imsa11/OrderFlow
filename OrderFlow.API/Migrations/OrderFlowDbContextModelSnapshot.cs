@@ -22,6 +22,35 @@ namespace OrderFlow.API.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("OrderFlow.API.Models.Categoria", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("Activa")
+                        .HasColumnType("boolean");
+
+                    b.Property<int?>("CategoriaPadreId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("FechaCreacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CategoriaPadreId");
+
+                    b.ToTable("categorias");
+                });
+
             modelBuilder.Entity("OrderFlow.API.Models.Mesa", b =>
                 {
                     b.Property<int>("Id")
@@ -48,6 +77,42 @@ namespace OrderFlow.API.Migrations
                         .IsUnique();
 
                     b.ToTable("mesas");
+                });
+
+            modelBuilder.Entity("OrderFlow.API.Models.Producto", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("Activo")
+                        .HasColumnType("boolean");
+
+                    b.Property<int>("CategoriaId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Descripcion")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<DateTime>("FechaCreacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)");
+
+                    b.Property<decimal>("Precio")
+                        .HasColumnType("numeric(10,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CategoriaId");
+
+                    b.ToTable("productos");
                 });
 
             modelBuilder.Entity("OrderFlow.API.Models.Usuario", b =>
@@ -90,6 +155,32 @@ namespace OrderFlow.API.Migrations
                         .IsUnique();
 
                     b.ToTable("usuarios");
+                });
+
+            modelBuilder.Entity("OrderFlow.API.Models.Categoria", b =>
+                {
+                    b.HasOne("OrderFlow.API.Models.Categoria", "CategoriaPadre")
+                        .WithMany("Subcategorias")
+                        .HasForeignKey("CategoriaPadreId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("CategoriaPadre");
+                });
+
+            modelBuilder.Entity("OrderFlow.API.Models.Producto", b =>
+                {
+                    b.HasOne("OrderFlow.API.Models.Categoria", "Categoria")
+                        .WithMany()
+                        .HasForeignKey("CategoriaId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Categoria");
+                });
+
+            modelBuilder.Entity("OrderFlow.API.Models.Categoria", b =>
+                {
+                    b.Navigation("Subcategorias");
                 });
 #pragma warning restore 612, 618
         }
